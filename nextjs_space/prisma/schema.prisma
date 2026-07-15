@@ -1,0 +1,27 @@
+generator client {
+    provider = "prisma-client-js"
+    binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
+    output = "/home/ubuntu/aqi_forecasting_dashboard/nextjs_space/node_modules/.prisma/client"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model Prediction {
+  id          String   @id @default(cuid())
+  o3Mean      Float
+  coMean      Float
+  so2Mean     Float
+  no2Mean     Float
+  stationId   Int
+  stationName String
+  forecastDate DateTime
+  predictedAqi Float
+  aqiCategory  String
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([stationName])
+}
